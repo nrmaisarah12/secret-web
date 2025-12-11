@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>For my baby💖</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            background: radial-gradient(circle at top, #ffe6f4, #f8e9ff, #ffd6e8);
+            font-family: "Comic Sans MS", cursive, system-ui;
+            color: #444;
+        }
+
+        /* Top Navigation */
+        header {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(8px);
+            position: sticky;
+            top: 0;
+            z-index: 999;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+        }
+
+        .nav-wrapper {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 10px 15px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo-text {
+            font-size: 20px;
+            font-weight: bold;
+            color: #ff4d88;
+            letter-spacing: 0.5px;
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        nav a {
+            margin-left: 5px;
+            text-decoration: none;
+            color: #ff69b4;
+            font-size: 14px;
+            padding: 6px 10px;
+            border-radius: 999px;
+        }
+
+        nav a:hover {
+            background: #ffe5f3;
+        }
+
+        /* Dropdown Menu */
+        .dropdown {
+            position: relative;
+            display: inline-block;
+            margin-left: 8px;
+        }
+
+        .dropbtn {
+            background: #ff9bcf;
+            color: white;
+            border: none;
+            padding: 6px 12px;
+            font-size: 13px;
+            border-radius: 999px;
+            cursor: pointer;
+        }
+
+        .dropbtn:hover {
+            background: #ff76b9;
+        }
+
+        .dropdown-content {
+            display: none;
+            position: absolute;
+            right: 0;
+            background-color: #ffffff;
+            min-width: 150px;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.15);
+            border-radius: 15px;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .dropdown-content a {
+            color: #ff69b4;
+            padding: 8px 12px;
+            text-decoration: none;
+            display: block;
+            font-size: 13px;
+        }
+
+        .dropdown-content a:hover {
+            background-color: #ffe6f6;
+        }
+
+        .dropdown:hover .dropdown-content {
+            display: block;
+        }
+
+        /* General layout */
+        .section {
+            max-width: 900px;
+            margin: 22px auto;
+            padding: 0 15px 20px 15px;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 22px;
+            color: #ff4d88;
+            margin-bottom: 10px;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.94);
+            border-radius: 28px;
+            padding: 22px;
+            box-shadow: 0 12px 25px rgba(0,0,0,0.12);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card::before {
+            content: "♡";
+            position: absolute;
+            font-size: 90px;
+            color: rgba(255, 192, 203, 0.18);
+            top: -30px;
+            right: -10px;
+        }
+
+        .center {
+            text-align: center;
+        }
+
+        img.main-photo {
+            width: 230px;
+            border-radius: 22px;
+            margin-bottom: 10px;
+            box-shadow: 0 8px 18px rgba(0,0,0,0.15);
+            border: 3px solid #ffe0f2;
+        }
+
+        p {
+            font-size: 16px;
+            line-height: 1.6;
+        }
+
+        button,
+        .btn-link {
+            background: #ff69b4;
+            color: white;
+            border: none;
+            padding: 9px 18px;
+            font-size: 15px;
+            border-radius: 999px;
+            cursor: pointer;
+            margin: 5px;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        button:hover,
+        .btn-link:hover {
+            background-color: #ff3d7f;
+        }
+
+        .secondary-btn {
+            background: white;
+            color: #ff69b4;
+            border: 1px solid #ff9bcf;
+        }
+
+        .secondary-btn:hover {
+            background: #ffe5f3;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .heart-beat {
+            font-size: 22px;
+            animation: beat 1s infinite;
+        }
+
+        @keyframes beat {
+            0% {transform: scale(1);}
+            50% {transform: scale(1.25);}
+            100% {transform: scale(1);}
+        }
+
+        /* Relationship Counter */
+        .counter-box {
+            text-align: center;
+            font-size: 17px;
+        }
+
+        .counter-number {
+            font-size: 22px;
+            font-weight: bold;
+            color: #ff4d88;
+            margin-top: 6px;
+        }
+
+        .sub-counter {
+            font-size: 14px;
+            color: #777;
+        }
+
+        /* Gallery */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .gallery-grid img {
+            width: 100%;
+            border-radius: 18px;
+            box-shadow: 0 6px 14px rgba(0,0,0,0.15);
+            transition: transform 0.2s ease;
+        }
+
+        .gallery-grid img:hover {
+            transform: translateY(-3px) scale(1.02);
+        }
+
+        .gallery-caption {
+            font-size: 14px;
+            text-align: center;
+            margin-top: 5px;
+            color: #777;
+        }
+
+        /* Falling hearts */
+        .floating-heart {
+            position: fixed;
+            top: -50px;
+            font-size: 20px;
+            pointer-events: none;
+            animation-name: fall;
+            animation-timing-function: linear;
+            z-index: 1;
+        }
+
+        @keyframes fall {
+            0% {
+                transform: translateY(-50px) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(110vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            font-size: 13px;
+            padding: 10px;
+            color: #777;
+            margin-bottom: 8px;
+        }
+
+        @media (max-width: 600px) {
+            .nav-wrapper {
+                flex-direction: row;
+                align-items: center;
+            }
+            nav a {
+                display: none; /* mobile pakai dropdown */
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <div class="nav-wrapper">
+        <div class="logo-text">For Amirul Busyuk💖</div>
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#since">QR</a>
+            <a href="#gallery">Gallery</a>
+            <a href="#love-letter">Love Letter</a>
+            
+
+            <!-- Dropdown Menu -->
+            <div class="dropdown">
+                <button class="dropbtn">Menu ▾</button>
+                <div class="dropdown-content">
+                    <a href="#home">Home</a>
+                    <a href="#since">Love QR</a>
+                    <a href="#gallery">Gallery</a>
+                    <a href="#love-letter">Love Letter</a>
+                    <a href="#video">Our Video</a>
+                    <a href="#secret">Secret Surprise</a>
+                </div>
+            </div>
+        </nav>
+    </div>
+</header>
+
+<!-- HOME -->
+<section id="home" class="section">
+    <div class="card center">
+        <h2 class="section-title">Home 🏠</h2>
+        <img src="miyo.jpg" alt="My Handsome Boyfriend" class="main-photo">
+
+        <p>Hi my love, <b>Amirul</b> 💖</p>
+        <p>
+            This little aesthetic website is made with love by <b>Me</b>, KALAU TAK SAYANG LAGI TAK TAHULAAA </i>.  
+            Thank you for being my safe place, my comfort, and my favourite notification on my phone.
+        </p>
+
+        <button onclick="showLove()">Click for a sweet surprise 💌</button>
+
+        <p id="loveMessage" class="hidden">
+            I Love you baby    
+            <br><span class="heart-beat">💗💗💗</span>
+        </p>
+
+        <br>
+        <a href="vid.mov" class="btn-link secondary-btn">Go to Our Video 🎥</a>
+        <a href="surprise.html" class="btn-link">Open Secret Surprise Page 🎁</a>
+    </div>
+</section>
+
+<div class="card"><div style="text-align:center;">
+    <h2>Love QR 💌</h2>
+
+    <!-- GAMBAR QR CENTER -->
+    <img src="qr.jpg" alt="Love QR" class="qr-img">
+
+    <p style="font-size:14px; color:#ff4d88;">
+        Jangan menyesal okey ? ❤️
+    </p>
+</div>
+
+<!-- GALLERY -->
+<section id="gallery" class="section">
+    <div class="card">
+        <h2 class="section-title">Our Little Gallery 📸</h2>
+        <p class="center">
+            Some of our moments together.  
+            Not every photo is perfect, but u perfect baby , rawr !
+        </p>
+
+        <div class="gallery-grid">
+            <!-- Tukar nama file ikut gambar sebenar -->
+            <div>
+                <img src="1.jpg" alt="Photo 1">
+                <div class="gallery-caption"> 🥰</div>
+            </div>
+            <div>
+                <img src="8.jpg" alt="Photo 2">
+                <div class="gallery-caption"> 🌸</div>
+            </div>
+            <div>
+                <img src="bwh.jpg" alt="Photo 3">
+                <div class="gallery-caption"> 🚗</div>
+            </div>
+            <div>
+                <img src="4.jpg" alt="Photo 4">
+                <div class="gallery-caption">💗</div>
+            </div>
+        </div>
+
+        <div class="center" style="margin-top:14px;">
+            <a href="suprise.html" class="btn-link secondary-btn">Pssst…bukak sat b</a>
+        </div>
+    </div>
+</section>
+
+<!-- LOVE LETTER -->
+<section id="love-letter" class="section">
+    <div class="card">
+        <h2 class="section-title">A Love Letter To You 💌</h2>
+        <p>
+            Dear <b>Amirul</b>,  
+            <br><br>
+            I might not always say it perfectly, but I feel it — every day.  
+            You are not just my boyfriend, you are my comfort, my best friend, and my favourite person.
+        </p>
+        <p>
+            I love the way you listen, even when my stories are long and random.  
+            I love how you still stay, even when I’m moody, tired, or overthinking everything.  
+            I love your effort, your patience, and your heart more than I can explain.
+        </p>
+        <p>
+            Thank you for choosing me, for staying with me, and for making ordinary moments
+            feel like something special just because you’re there.  
+            I pray that we stay together for a very long time — growing, learning,
+            and loving each other more every single day.
+        </p>
+        <p style="text-align:center;">
+            With all my heart,  
+            <b>Maisarah</b> 💕
+        </p>
+    </div>
+</section>
+
+
+
+<!-- VIDEO SECTION -->
+<section id="video" class="section">
+    <div class="card center">
+        <h2 class="section-title">Video 🎥</h2>
+
+        <video class="surprise-img" autoplay loop muted playsinline controls>
+            <source src="vidmov" type="video/quicktime">
+ 
+        </video>
+    </div>
+</section>
+
+</section>
+
+<!-- SECRET SECTION (JUST LINK TO surprise.html) -->
+<section id="secret" class="section">
+    <div class="card center">
+        <h2 class="section-title">Secret Surprise </h2>
+        <p>
+            Bukak la b , penat i buat 🙄
+        </p>
+
+        <a href="suprise.html" class="btn-link">
+            Open Secret Surprise Page 💘
+        </a>
+    </div>
+</section>
+
+<footer>
+    Made with love by <b>Maisarah</b> for <b>Amirul</b> 💖
+</footer>
+
+<script>
+    // 💌 Show sweet message
+    function showLove() {
+        var msg = document.getElementById("loveMessage");
+        msg.classList.remove("hidden");
+    }
+
+    // 😂 Show funny message
+    function showFunny() {
+        var funny = document.getElementById("funnyMessage");
+        funny.classList.remove("hidden");
+    }
+
+    // 📅 Relationship counter: from start date until today
+    function relationshipCounter() {
+        // ❣️ TARIKH MULA COUPLE: 25/07/2024
+        // Format: Year, Month-1, Day  (Month: 0 = Jan, 6 = Jul)
+        var startDate = new Date(2024, 6, 28); // 28 Jul 2024
+
+        var now = new Date();  // hari ini
+        var diffTime = now.getTime() - startDate.getTime();
+
+        if (diffTime < 0) {
+            document.getElementById("daysCounter").innerHTML = "We haven't started yet in this timeline 😆";
+            return;
+        }
+
+        var diffDays = Math.floor(diffTime / (1000 * 60 * 60 * 24));
+
+        // Anggaran tahun & bulan
+        var years = now.getFullYear() - startDate.getFullYear();
+        var months = (now.getMonth() - startDate.getMonth()) + years * 12;
+        if (months < 0) months = 0;
+        if (years < 0) years = 0;
+
+        document.getElementById("daysCounter").innerHTML =
+            diffDays + " days together 💕";
+
+        document.getElementById("detailCounter").innerHTML =
+            "≈ " + years + " year(s) & " + months + " month(s) of us being us 🫶";
+
+        document.getElementById("todayDate").innerHTML =
+            "From " + startDate.toLocaleDateString('en-GB') +
+            " until today (" + now.toLocaleDateString('en-GB') + ")";
+    }
+
+    // 💕 Falling hearts animation
+    function createHeart() {
+        var heart = document.createElement("span");
+        heart.classList.add("floating-heart");
+        heart.innerHTML = "💗";
+
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.animationDuration = (3 + Math.random() * 4) + "s";
+
+        document.body.appendChild(heart);
+
+        setTimeout(function() {
+            heart.remove();
+        }, 8000);
+    }
+
+    // Start effects on page load
+    window.onload = function () {
+        relationshipCounter();
+        setInterval(createHeart, 600);
+    };
+</script>
+
+</body>
+</html>

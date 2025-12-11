@@ -1,0 +1,726 @@
+
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Suprise for Amirul 🎁</title>
+
+    <style>
+      /* MEMORY MATCH GAME – FIXED LAYOUT */
+.memory-game {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(60px, 1fr));
+    gap: 8px;
+    max-width: 260px;
+    margin: 10px auto;
+}
+
+.memory-card {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1 / 1;          /* pastikan kad sentiasa petak */
+    cursor: pointer;
+    transform-style: preserve-3d;
+    transition: transform 0.4s;
+}
+
+.memory-card.flip {
+    transform: rotateY(180deg);
+}
+
+.memory-front,
+.memory-back {
+    position: absolute;
+    top: 0;
+    left: 0;                      /* lekat elok dalam kad */
+    width: 100%;
+    height: 100%;
+    border-radius: 15px;
+    backface-visibility: hidden;
+}
+
+.memory-front {
+    background: #ff9bcf;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 24px;
+    color: white;
+}
+
+.memory-back {
+    background-size: cover;
+    background-position: center;
+    transform: rotateY(180deg);
+}
+
+
+        /* Hug Animation */
+        .hug-container {
+            position: relative;
+            width: 260px;
+            height: 140px;
+            margin: 15px auto;
+        }
+
+        .character {
+            position: absolute;
+            width: 80px;
+            height: 100px;
+            background: #ffd1dc;
+            border-radius: 50% 50% 40% 40%;
+            top: 20px;
+        }
+
+        .character::before {
+            content: '';
+            position: absolute;
+            top: -25px;
+            left: 18px;
+            width: 45px;
+            height: 45px;
+            background: #ffe0e7;
+            border-radius: 50%;
+        }
+
+        /* Left person */
+        .left {
+            left: 10px;
+            background: #ffc0cb;
+            animation: hugLeft 3s infinite ease-in-out;
+        }
+
+        /* Right person */
+        .right {
+            right: 10px;
+            background: #ffb6c1;
+            animation: hugRight 3s infinite ease-in-out;
+        }
+
+        /* Arms */
+        .arm {
+            position: absolute;
+            width: 50px;
+            height: 15px;
+            background: #ff9bbc;
+            border-radius: 15px;
+            top: 50px;
+        }
+
+        .left .arm {
+            right: -20px;
+            transform-origin: left;
+            animation: armLeft 3s infinite;
+        }
+
+        .right .arm {
+            left: -20px;
+            transform-origin: right;
+            animation: armRight 3s infinite;
+        }
+
+        @keyframes hugLeft {
+            0%,100% { transform: translateX(0); }
+            50% { transform: translateX(40px); }
+        }
+
+        @keyframes hugRight {
+            0%,100% { transform: translateX(0); }
+            50% { transform: translateX(-40px); }
+        }
+
+        @keyframes armLeft {
+            0%,100% { transform: rotate(0); }
+            50% { transform: rotate(40deg); }
+        }
+
+        @keyframes armRight {
+            0%,100% { transform: rotate(0); }
+            50% { transform: rotate(-40deg); }
+        }
+
+        * { box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body {
+            margin: 0;
+            background: radial-gradient(circle at top, #ffe6f4, #f8e9ff, #ffd6e8);
+            font-family: "Comic Sans MS", cursive, system-ui;
+            color: #444;
+        }
+
+        .wrapper {
+            max-width: 900px;
+            margin: 20px auto;
+            padding: 0 15px 20px;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 28px;
+            padding: 22px;
+            box-shadow: 0 12px 25px rgba(0,0,0,0.12);
+            margin-bottom: 20px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card::before {
+            content: "♡";
+            position: absolute;
+            font-size: 90px;
+            color: rgba(255, 192, 203, 0.18);
+            top: -30px;
+            right: -10px;
+        }
+
+        h1, h2 {
+            color: #ff4d88;
+            margin-top: 0;
+        }
+
+        p {
+            font-size: 16px;
+            line-height: 1.6;
+        }
+
+        button,
+        .btn-link {
+            background: #ff69b4;
+            color: white;
+            border: none;
+            padding: 9px 18px;
+            font-size: 15px;
+            border-radius: 999px;
+            cursor: pointer;
+            margin: 5px;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        button:hover,
+        .btn-link:hover {
+            background-color: #ff3d7f;
+        }
+
+        .secondary-btn {
+            background: white;
+            color: #ff69b4;
+            border: 1px solid #ff9bcf;
+        }
+
+        .secondary-btn:hover {
+            background: #ffe5f3;
+        }
+
+        .hidden { display: none; }
+
+        img.surprise-img,
+        video.surprise-img {
+            width: 230px;
+            border-radius: 22px;
+            margin-top: 12px;
+            box-shadow: 0 8px 18px rgba(0,0,0,0.15);
+            border: 3px solid #ffe0f2;
+        }
+
+        .heart-beat {
+            font-size: 24px;
+            animation: beat 1s infinite;
+            display: inline-block;
+            margin-top: 8px;
+        }
+
+        @keyframes beat {
+            0% {transform: scale(1);}
+            50% {transform: scale(1.25);}
+            100% {transform: scale(1);}
+        }
+
+        /* Digital love clock */
+        .clock-box {
+            font-family: "Courier New", monospace;
+            font-size: 19px;
+            background: #111;
+            color: #ffbfdc;
+            padding: 14px;
+            border-radius: 18px;
+            display: inline-block;
+            margin-top: 10px;
+            box-shadow: 0 6px 16px rgba(0,0,0,0.25);
+        }
+
+        .clock-label {
+            font-size: 13px;
+            color: #ffd6f0;
+            margin-bottom: 6px;
+        }
+
+        .clock-line {
+            margin: 3px 0;
+        }
+
+        /* Game: Catch My Love */
+        .game-area {
+            position: relative;
+            width: 100%;
+            max-width: 420px;
+            height: 260px;
+            margin: 0 auto;
+            border-radius: 22px;
+            background: linear-gradient(to bottom, #ffe5f4, #fbe9ff);
+            box-shadow: 0 8px 18px rgba(0,0,0,0.18);
+            overflow: hidden;
+        }
+
+        .game-bg-img {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 22px;
+        }
+
+        .game-heart-btn {
+            position: absolute;
+            padding: 10px 15px;
+            border-radius: 999px;
+            border: none;
+            background: #ff69b4;
+            color: white;
+            cursor: pointer;
+            font-size: 14px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.25);
+            z-index: 2;
+        }
+
+        .game-heart-btn:hover {
+            background: #ff3d7f;
+        }
+
+        .score-box {
+            margin-top: 12px;
+            font-size: 16px;
+        }
+
+        /* Tap The Heart Speed Test */
+        .speed-heart-btn {
+            padding: 10px 18px;
+            border-radius: 999px;
+            border: none;
+            background: #ff9bcf;
+            color: white;
+            cursor: pointer;
+            font-size: 15px;
+            margin-top: 8px;
+        }
+
+        .speed-heart-btn:disabled {
+            background: #ffd1e8;
+            cursor: not-allowed;
+        }
+
+        /* Floating hearts */
+        .floating-heart {
+            position: fixed;
+            top: -50px;
+            font-size: 20px;
+            pointer-events: none;
+            animation-name: fall;
+            animation-timing-function: linear;
+            z-index: 1;
+        }
+
+        @keyframes fall {
+            0% {
+                transform: translateY(-50px) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(110vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        footer {
+            text-align: center;
+            font-size: 13px;
+            color: #777;
+            margin-bottom: 10px;
+        }
+    </style>
+
+</head>
+
+<body>
+<div class="wrapper">
+
+    <!-- TOP TITLE -->
+    <div class="card">
+        <h1>TADAAAAA ! Cantik tak ? 🎁</h1>
+        <p>
+            Hi <b>Amirul</b> 💖<br>
+            I buat page ni khas untuk u, please nak upah donat caah nanti😏
+        </p>
+        <a href="love.html" class="btn-link secondary-btn">⬅ Back to Main Page</a>
+    </div>
+
+    <!-- YES / NO SURPRISE SECTION -->
+    <div class="card">
+        <h2>Nak tau dak b? 👀</h2>
+        <p>
+            Kalau taknak tekan, i takmau kawan 
+        </p>
+        <button onclick="answerYes()">YES</button>
+        <button class="secondary-btn" onclick="answerNo()">NO</button>
+
+        <p id="answerText" class="hidden"></p>
+
+        <!-- Video bila YES -->
+        <video id="answerVideo" class="surprise-img hidden" autoplay loop muted playsinline>
+            <source src="vid3.mov" type="video/mp4">
+            Browser tidak support video.
+        </video>
+
+        <!-- Hug animation -->
+        <div class="hug-container">
+            <div class="character left">
+                <div class="arm"></div>
+            </div>
+
+            <div class="character right">
+                <div class="arm"></div>
+            </div>
+        </div>
+
+        <p style="text-align:center; font-size:15px; color:#ff4d88;">
+            This is us… hugging every day, hmm rindu amirul 💞
+        </p>
+
+        <div id="answerExtra" class="hidden heart-beat">💗💗💗</div>
+    </div>
+
+    <!-- DIGITAL LOVE CLOCK: SINCE 25/7/2023 -->
+    <div class="card">
+        <h2>Our Love Digital Clock ⏱️</h2>
+        <p>
+            Ini jam digital yang kira dari tarikh kita mula bercinta sampai sekarang.  
+            Dia auto update setiap saat, macam hati saya yang hari-hari bertambah sayang dekat awak. Ceyyy💕
+        </p>
+
+        <div class="clock-box">
+            <div class="clock-label">Since 25/07/2023 until now</div>
+            <div id="daysLine" class="clock-line"></div>
+            <div id="timeLine" class="clock-line"></div>
+        </div>
+    </div>
+
+    <!-- MINI GAME: CATCH MY LOVE -->
+    <div class="card">
+        <h2>Mini Game: Catch My Love 💘</h2>
+        <p>
+            Rules senang je:  
+            Setiap kali u berjaya click butang hati, itu kira u dapat satu "love point" dari saya.  
+            Tengok u boleh kumpul berapa banyak love dalam satu sesi game ni 😏💗
+        </p>
+
+        <div class="game-area" id="gameArea">
+            <!-- Gambar korang berdua dalam game -->
+            <!-- 📌 Tukar "7.jpg" kepada nama gambar korang -->
+            <img src="7.jpg" alt="Us" class="game-bg-img">
+
+            <!-- Butang game (klik untuk dapat love point) -->
+            <button id="heartGameBtn" class="game-heart-btn" onclick="clickLoveHeart()">
+                Click Me 💖
+            </button>
+        </div>
+
+        <div class="score-box">
+            Score awak: <b><span id="loveScore">0</span> love</b> 💘
+        </div>
+        <p style="font-size: 14px; color: #777;">
+            Tip: Lagi laju u click, lagi banyak love u dapat. Kalau slow bermakna u masyam 😉
+        </p>
+    </div>
+
+    <!-- LOVE MEMORY MATCH GAME -->
+    <div class="card">
+        <h2>Love Memory Match 💕</h2>
+        <p>Padankan setiap gambar yang sama. Kalau match, u belanja  i makan hehe</p>
+
+        <div class="memory-game" id="memoryGame"></div>
+
+        <p id="memoryMessage" style="text-align:center; color:#ff4d88;"></p>
+    </div>
+
+    <!-- TAP THE HEART SPEED TEST -->
+    <div class="card">
+        <h2>Tap The Heart Speed Test ⏱️💖</h2>
+        <p>
+            Game ni untuk test seberapa laju hati u “react” dekat I.  
+            Dalam <b>10 saat</b>, cuba tap hati banyak-banyak 💗
+        </p>
+
+        <div class="score-box">
+            Time left: <b><span id="speedTime">10</span>s</b><br>
+            Taps: <b><span id="speedScore">0</span></b>
+        </div>
+
+        <button id="startSpeedGame" onclick="startSpeedGame()">Start Game</button>
+        <button id="tapHeartBtn" class="speed-heart-btn" onclick="tapHeart()" disabled>Tap 💗</button>
+
+        <p id="speedMessage" style="font-size:14px; color:#ff4d88; margin-top:8px;"></p>
+    </div>
+</div>
+
+<script>
+    /* ========== MEMORY MATCH GAME ========== */
+    const images = [
+        "5.jpg",
+        "5.jpg",
+        "9.jpg",
+        "9.jpg",
+        "10.jpg",
+        "10.jpg",
+        "7.jpg",
+        "7.jpg"
+    ];
+
+    let firstCard = null;
+    let lockBoard = false;
+    let matchCount = 0;
+
+    function setupMemoryGame() {
+        const grid = document.getElementById("memoryGame");
+        const shuffled = images.sort(() => 0.5 - Math.random());
+
+        grid.innerHTML = "";
+
+        shuffled.forEach(img => {
+            const card = document.createElement("div");
+            card.className = "memory-card";
+
+            const front = document.createElement("div");
+            front.className = "memory-front";
+            front.innerHTML = "💖";
+
+            const back = document.createElement("div");
+            back.className = "memory-back";
+            back.style.backgroundImage = `url(${img})`;
+
+            card.appendChild(front);
+            card.appendChild(back);
+
+            card.onclick = () => flipCard(card, img);
+
+            grid.appendChild(card);
+        });
+
+        matchCount = 0;
+        document.getElementById("memoryMessage").innerText = "";
+    }
+
+    function flipCard(card, img) {
+        if (lockBoard || card.classList.contains("flip")) return;
+
+        card.classList.add("flip");
+
+        if (!firstCard) {
+            firstCard = { card, img };
+            return;
+        }
+
+        lockBoard = true;
+
+        if (img === firstCard.img) {
+            matchCount++;
+            resetTurn();
+
+            if (matchCount === images.length / 2) {
+                document.getElementById("memoryMessage").innerText = "All matched! Sama macam hati kita ❤️";
+            }
+        } else {
+            setTimeout(() => {
+                card.classList.remove("flip");
+                firstCard.card.classList.remove("flip");
+                resetTurn();
+            }, 800);
+        }
+    }
+
+    function resetTurn() {
+        firstCard = null;
+        lockBoard = false;
+    }
+
+    /* ========== YES / NO LOGIC ========== */
+    function answerYes() {
+        var text = document.getElementById("answerText");
+        var video = document.getElementById("answerVideo");
+        var extra = document.getElementById("answerExtra");
+
+        text.innerHTML = "I LOVE YOU SO MUCH, SAYANG 💖<br>Banyak sangat sampai tak muat nak tulis kat satu website 😭";
+        text.classList.remove("hidden");
+        video.classList.remove("hidden");
+        extra.classList.remove("hidden");
+    }
+
+    function answerNo() {
+        var text = document.getElementById("answerText");
+        var video = document.getElementById("answerVideo");
+        var extra = document.getElementById("answerExtra");
+
+        text.innerHTML = "HMMM MAJOKKKKKK ";
+        text.classList.remove("hidden");
+        video.classList.add("hidden");
+        extra.classList.add("hidden");
+    }
+
+    /* ========== DIGITAL LOVE CLOCK ========== */
+    function startLoveClock() {
+        // Tarikh couple: 25 Julai 2023
+        var startDate = new Date(2023, 6, 25, 0, 0, 0); // 6 = Julai
+
+        function updateClock() {
+            var now = new Date();
+            var diff = now.getTime() - startDate.getTime();
+
+            if (diff < 0) {
+                document.getElementById("daysLine").innerHTML = "Kita belum couple lagi dalam timeline ni 😆";
+                document.getElementById("timeLine").innerHTML = "";
+                return;
+            }
+
+            var totalSeconds = Math.floor(diff / 1000);
+            var totalMinutes = Math.floor(totalSeconds / 60);
+            var totalHours   = Math.floor(totalMinutes / 60);
+            var totalDays    = Math.floor(totalHours / 24);
+
+            var seconds = totalSeconds % 60;
+            var minutes = totalMinutes % 60;
+            var hours   = totalHours % 24;
+
+            document.getElementById("daysLine").innerHTML =
+                totalDays + " days together 💕";
+
+            document.getElementById("timeLine").innerHTML =
+                ("0" + hours).slice(-2) + " : " +
+                ("0" + minutes).slice(-2) + " : " +
+                ("0" + seconds).slice(-2) +
+                "  (hrs : mins : secs of me loving you)";
+        }
+
+        updateClock();
+        setInterval(updateClock, 1000);
+    }
+
+    /* ========== MINI GAME: CATCH MY LOVE ========== */
+    var loveScore = 0;
+
+    function randomPositionButton() {
+        var gameArea = document.getElementById("gameArea");
+        var btn = document.getElementById("heartGameBtn");
+
+        var areaWidth = gameArea.clientWidth;
+        var areaHeight = gameArea.clientHeight;
+
+        var btnWidth = btn.offsetWidth || 100;
+        var btnHeight = btn.offsetHeight || 40;
+
+        var maxX = areaWidth - btnWidth - 10;
+        var maxY = areaHeight - btnHeight - 10;
+
+        var randomX = Math.floor(Math.random() * (maxX + 1));
+        var randomY = Math.floor(Math.random() * (maxY + 1));
+
+        btn.style.left = randomX + "px";
+        btn.style.top = randomY + "px";
+    }
+
+    function clickLoveHeart() {
+        loveScore++;
+        document.getElementById("loveScore").textContent = loveScore;
+        randomPositionButton();
+    }
+
+    /* ========== TAP THE HEART SPEED TEST ========== */
+    var speedScore = 0;
+    var speedTimeLeft = 10;
+    var speedTimer = null;
+    var speedRunning = false;
+
+    function startSpeedGame() {
+        speedScore = 0;
+        speedTimeLeft = 10;
+        speedRunning = true;
+
+        document.getElementById("speedScore").textContent = speedScore;
+        document.getElementById("speedTime").textContent = speedTimeLeft;
+        document.getElementById("speedMessage").textContent = "";
+
+        document.getElementById("tapHeartBtn").disabled = false;
+        document.getElementById("startSpeedGame").disabled = true;
+
+        if (speedTimer) clearInterval(speedTimer);
+
+        speedTimer = setInterval(function () {
+            speedTimeLeft--;
+            document.getElementById("speedTime").textContent = speedTimeLeft;
+
+            if (speedTimeLeft <= 0) {
+                clearInterval(speedTimer);
+                speedRunning = false;
+                document.getElementById("tapHeartBtn").disabled = true;
+                document.getElementById("startSpeedGame").disabled = false;
+
+                if (speedScore >= 20) {
+                    document.getElementById("speedMessage").textContent =
+                        "LAJU GILA! Confirm hati u memang auto react dekat I 💖";
+                } else if (speedScore >= 10) {
+                    document.getElementById("speedMessage").textContent =
+                        "Not bad! mesti u rindu i kan sebabtu takde semangat 💗";
+                } else {
+                    document.getElementById("speedMessage").textContent =
+                        "Slow sikit...lemahhh ";
+                }
+            }
+        }, 1000);
+    }
+
+    function tapHeart() {
+        if (!speedRunning) return;
+        speedScore++;
+        document.getElementById("speedScore").textContent = speedScore;
+    }
+
+    /* ========== Floating hearts animation ========== */
+    function createHeart() {
+        var heart = document.createElement("span");
+        heart.classList.add("floating-heart");
+        heart.innerHTML = "💗";
+
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.animationDuration = (3 + Math.random() * 4) + "s";
+
+        document.body.appendChild(heart);
+
+        setTimeout(function() {
+            heart.remove();
+        }, 8000);
+    }
+
+    /* ========== ON LOAD ========== */
+    window.onload = function () {
+        startLoveClock();
+        randomPositionButton();
+        setupMemoryGame();
+        setInterval(createHeart, 700);
+    };
+</script>
+
+  <footer>
+        Extra suprise page, made by <b>Maisarah</b> for <b>Amirul</b> 💖
+    </footer>
+
+</body>
+</html>
